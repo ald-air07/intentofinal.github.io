@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Maricielo - Feliz Cumpleaños</title>
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: url("fondocute.jpg") no-repeat center center fixed;
+      background-size: cover;
+      font-family: "Georgia", serif;
+    }
+
+    /* TEXTO CENTRADO */
+    #textoCentro {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 65%;
+      transform: translate(-50%, -50%);
+      font-size: 22px;
+      color: white;
+      text-shadow: 0 0 10px black;
+      opacity: 0;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    /* TEXTO DEL MENSAJE MORADO */
+    #mensaje {
+      position: absolute;
+      bottom: 40px;
+      width: 100%;
+      text-align: center;
+      font-size: 32px;
+      color: #b300ff;
+      font-family: "Georgia", serif;
+      text-shadow: 0 0 12px #b300ff;
+    }
+
+    /* BOTÓN */
+    #btnIniciar {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 18px 40px;
+      font-size: 22px;
+      font-family: "Georgia", serif;
+      background: rgba(255, 255, 255, 0.2);
+      border: 2px solid white;
+      border-radius: 12px;
+      color: white;
+      cursor: pointer;
+      backdrop-filter: blur(5px);
+      transition: 0.3s;
+    }
+
+    #btnIniciar:hover {
+      background: rgba(255, 255, 255, 0.4);
+      transform: translate(-50%, -50%) scale(1.05);
+    }
+
+    /* ESTRELLAS */
+    .estrella {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: caer 3s linear infinite;
+    }
+
+    @keyframes caer {
+      0% { transform: translateY(-10vh) translateX(0); opacity: 1; }
+      100% { transform: translateY(110vh) translateX(20px); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+<button id="btnIniciar">Iniciar</button>
+
+<div id="textoCentro"></div>
+<div id="mensaje">Maricielo, feliz cumpleaños número 18</div>
+
+<audio id="musica" src="cancion.mp3"></audio>
+
+<script>
+  const texto = `Cielo, en el día de hoy vengo a decirte que eres una persona maravillosa, muy especial para mí, no sabes lo mucho que significas en mi vida y te quiero agradecer por todo lo que haces por mí. Me motivas a seguir cuando quiero darme por vencido, cuando estoy en la oscuridad intentas mostrarme la luz y me acompañas. Tal vez esté lejos de ti y hay un montón de cosas que quisiera poder decirte... pero hoy solo me limito a decirte que tengas un bonito día y gracias por todo, eres maravillosa.
+psdt: Si esto sale feo perdóname, es la primera vez que lo hago js`;
+
+  const textoCentro = document.getElementById("textoCentro");
+  const musica = document.getElementById("musica");
+  const btn = document.getElementById("btnIniciar");
+
+  /* EFECTO DE ESCRIBIR */
+  function escribirTexto(i = 0) {
+    if (i === 0) textoCentro.style.opacity = 1;
+    if (i < texto.length) {
+      textoCentro.innerHTML += texto[i];
+      setTimeout(() => escribirTexto(i + 1), 35);
+    }
+  }
+
+  /* CREAR ESTRELLAS */
+  function crearEstrella() {
+    const estrella = document.createElement("div");
+    estrella.className = "estrella";
+    estrella.style.left = Math.random() * 100 + "vw";
+    estrella.style.animationDuration = 2 + Math.random() * 3 + "s";
+    document.body.appendChild(estrella);
+    setTimeout(() => estrella.remove(), 5000);
+  }
+  setInterval(crearEstrella, 150);
+
+  /* BOTÓN INICIA TODO */
+  btn.addEventListener("click", () => {
+    musica.play().catch(()=>{});
+    escribirTexto();
+    btn.style.display = "none";
+  });
+</script>
+
+</body>
+</html>
